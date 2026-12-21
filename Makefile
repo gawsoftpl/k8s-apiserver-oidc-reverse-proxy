@@ -17,6 +17,11 @@ clean:
 release:
 	bin/release.sh
 
+deps-update: ## Update dependencies
+	@echo "📦 Updating dependencies..."
+	@go get -u ./...
+	@go mod tidy
+	
 .PHONY: show-version
 show-version:
 	@echo "Current chart version: $(CURRENT_VERSION)"
